@@ -10,6 +10,19 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://alexriakhin.com/Metronome/"
 
+APP_STORE = "https://apps.apple.com/app/id6820200041"
+APP_DATA = {
+    "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Metronome That Listens To You",
+    "operatingSystem": "iOS", "applicationCategory": "MusicApplication", "url": BASE, "downloadUrl": APP_STORE,
+    "description": "A metronome for iPhone that hears you play and tells you, note by note, if you are early, late or on time, with a speed ladder to your target tempo.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "author": {"@type": "Person", "name": "Aleksandr Riakhin", "url": "https://alexriakhin.com/"},
+}
+INDEX_EXTRA = (
+    '<meta name="apple-itunes-app" content="app-id=6820200041">\n'
+    f'<script type="application/ld+json">{json.dumps(APP_DATA)}</script>\n'
+)
+
 SHELL = """<!doctype html>
 <html lang="en">
 <head>
@@ -34,7 +47,7 @@ SHELL = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
-</head>
+{extra}</head>
 <body>
 <header class="site-header">
   <div class="wrap">
@@ -82,6 +95,7 @@ def build():
             canonical=canonical,
             base=BASE,
             body=body.rstrip(),
+            extra=INDEX_EXTRA if name == "index" else "",
             nav_features=' aria-current="page"' if nav == "features" else "",
             nav_support=' aria-current="page"' if nav == "support" else "",
         )
